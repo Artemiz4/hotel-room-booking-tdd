@@ -30,4 +30,10 @@ class ReservaServiceTest {
         String resultado = service.registrarReserva("405", "Carlos", LocalDate.now().plusDays(1));
         assertEquals("Ingrese una habitación valida", resultado);
     }
+
+    @Test
+    void testNombreClienteCorto() {
+        String resultado = service.registrarReserva("101", "Ana", LocalDate.now().plusDays(1));
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
+    }
 }
