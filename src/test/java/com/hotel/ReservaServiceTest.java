@@ -24,4 +24,10 @@ class ReservaServiceTest {
         String resultado = service.registrarReserva("", "Carlos", LocalDate.now().plusDays(1));
         assertEquals("Debe ingresar los datos requeridos", resultado);
     }
+
+    @Test
+    void testHabitacionInvalida() {
+        String resultado = service.registrarReserva("405", "Carlos", LocalDate.now().plusDays(1));
+        assertEquals("Ingrese una habitación valida", resultado);
+    }
 }
