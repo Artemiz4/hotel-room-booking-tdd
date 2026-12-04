@@ -1,0 +1,27 @@
+package com.hotel;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class ReservaServiceTest {
+
+    private ReservaRepository repository;
+    private ReservaService service;
+
+    @BeforeEach
+    void setUp() {
+        repository = Mockito.mock(ReservaRepository.class);
+        service = new ReservaService(repository);
+    }
+
+    @Test
+    void testCamposEnBlanco() {
+        String resultado = service.registrarReserva("", "Carlos", LocalDate.now().plusDays(1));
+        assertEquals("Debe ingresar los datos requeridos", resultado);
+    }
+}
