@@ -41,4 +41,12 @@ class ReservaServiceTest {
         String resultado = service.registrarReserva("101", "Carlos", LocalDate.now());
         assertEquals("Debe ingresar una fecha valida", resultado );
     }
+    @Test
+    void testReservaExitosa() {
+        LocalDate fechaFutura = LocalDate.now().plusDays(2);
+        String resultado = service.registrarReserva("101", "Carlos", fechaFutura);
+
+        assertEquals("Reserva registrada con exito", resultado);
+        Mockito.verify(repository).guardar("101", "Carlos", fechaFutura);
+    }
 }
