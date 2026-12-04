@@ -23,6 +23,7 @@ public class ReservaService {
         if (!fechaReserva.isAfter(LocalDate.now())) {
             return "Debe ingresar una fecha valida";
         }
-        return null;
+       repository.guardar(habitacion, cliente, fechaReserva);
+        return "Reserva registrada con exito";
     }
 }
