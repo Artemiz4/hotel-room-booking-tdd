@@ -39,6 +39,6 @@ class ReservaServiceTest {
     @Test
     void testFechaInvalida() {
         String resultado = service.registrarReserva("101", "Carlos", LocalDate.now());
-        assertEquals("Debe ingresar una fecha valida", resultado);
+        assertEquals("Debe ingresar una fecha valida", resultado );
     }
 }
